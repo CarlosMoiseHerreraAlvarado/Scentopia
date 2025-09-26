@@ -8,7 +8,9 @@
 .body {
     background: url('/img/fondo2.jpg');
     background-size: cover;
-
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    min-height: 100vh;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: var(--text-color);
 }
