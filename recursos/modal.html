@@ -1,0 +1,35 @@
+<!-- Modal para Agregar / Editar Perfume -->
+<div class="modal fade" id="modalPerfume" tabindex="-1" aria-labelledby="modalPerfumeLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content shadow-lg rounded-3">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="modalPerfumeLabel">Agregar Perfume</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formPerfume">
+                    <div class="mb-3">
+                        <label for="perfumeImg" class="form-label">Imagen</label>
+                        <input type="text" class="form-control" id="perfumeImg" placeholder="URL de la imagen" required>
+                        <input type="file" class="btn btn-secondary mt-2" id="btnSeleccionarImg" value="Seleccionar Imagen">
+                    </div>
+                    <div class="mb-3">
+                        <label for="perfumeTitulo" class="form-label">Título</label>
+                        <input type="text" class="form-control" id="perfumeTitulo" placeholder="Escribe el título"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="perfumeDescripcion" class="form-label">Descripción</label>
+                        <textarea class="form-control" id="perfumeDescripcion" rows="3"
+                            placeholder="Escribe la descripción" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-primary" form="formPerfume">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
