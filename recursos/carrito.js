@@ -24,6 +24,12 @@ function agregarAlCarrito(titulo) {
         guardarCarrito(carrito);
     }
 
+    const toastElement = document.getElementById('miToast');
+    if (toastElement) {
+        const toast = new bootstrap.Toast(toastElement);
+        toast.show();
+    }
+
     renderCarrito();
 }
 
@@ -48,11 +54,13 @@ function eliminarElementoCarrito(titulo) {
 
 function renderCarrito() {
     const carritoContainer = document.getElementById('carrito');
-    if (!carritoContainer) return;
+    const resumenContainer = document.getElementById('resumenPedido');
+    if (!carritoContainer || !resumenContainer) return;
 
     carritoContainer.innerHTML = "";
-    const carrito = cargarCarrito();
+    resumenContainer.innerHTML = "";
 
+    const carrito = cargarCarrito();
     const agrupado = {};
     carrito.forEach(item => {
         if (!agrupado[item.titulo]) {
@@ -62,14 +70,18 @@ function renderCarrito() {
     });
 
     let totalItems = 0;
+    let resumenHTML = `
+        <h3 class="text-secondary">Resumen de tu pedido</h3>
+    `;
 
     Object.values(agrupado).forEach(element => {
         totalItems += element.cantidad;
 
+        // Tarjeta
         const col = document.createElement('div');
         col.className = 'col';
         col.innerHTML = `
-            <div class="card p-2 shadow-sm bg-dark text-white h-100">
+            <div class="gallery-item card p-2 shadow-sm bg-dark text-white">
                 <img src="${element.img}" class="img-fluid rounded mb-2" alt="${element.titulo}">
                 <div class="item-description">
                     <h5>${element.titulo}</h5>
@@ -87,13 +99,22 @@ function renderCarrito() {
             </div>
         `;
         carritoContainer.appendChild(col);
+
+        // Descripción en resumen
+        resumenHTML += `
+            <p><strong>${element.titulo}</strong>: ${element.descripcion} (x${element.cantidad})</p>
+        `;
     });
 
-    const totalElement = document.getElementById('total');
-    if (totalElement) {
-        totalElement.textContent = `Total: ${totalItems} perfume(s)`;
-    }
+    resumenHTML += `
+        <p class="fs-5 fw-bold text-dark">Total: ${totalItems} perfume(s)</p>
+        <button class="btn btn-success">Finalizar compra</button>
+        <a href="./galeriaC.html" class="btn btn-success">Regresar</a>
+    `;
+
+    resumenContainer.innerHTML = resumenHTML;
 }
+
 
 document.addEventListener("DOMContentLoaded", renderCarrito);
 

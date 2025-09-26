@@ -145,3 +145,37 @@ footer {
 .bg-white {
     background-color: rgba(255, 255, 255, 1); /* blanco sólido */
 }
+
+/*Galeria cliente btn agregar al carrito*/
+.gallery-item .btnAgregarCarrito{
+    background-color: #ff6347;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+/*Carrito card*/
+#carrito .card{
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/*Carrito flex*/
+
+.contenerdor-flex {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.contenerdor-flex .columna-perfumes{
+    flex: 2;
+    max-width: 800px;
+}
+
+.contenerdor-flex .columna-orden{
+    flex: 2;
+    background-color: #e05c42;
+    padding: 16px;
+    border-radius: 8px;
+}

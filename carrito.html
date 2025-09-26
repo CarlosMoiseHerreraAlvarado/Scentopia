@@ -14,18 +14,22 @@
     <div id="navbar-placeholder"></div>
 
     <main class="container my-5" style="max-width: 1400px;">
-        <h1 class="text-center mb-5 text-secondary">Carrito</h1>
+        <h1 class="text-center mb-5 text-secondary">Mi Carrito</h1>
 
-        <!-- Contenedor del carrito -->
-        <div id="carrito" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4">
-            <!-- Las tarjetas de perfumes en el carrito se generarán aquí dinámicamente -->
-        </div>
+        <div class="contenerdor-flex">
+            <div class="columna-perfumes">
+                <!-- Contenedor del carrito -->
+                <div id="carrito" class="row-perfumes row row-cols-1 g-4">
+                    <!-- Las tarjetas de perfumes en el carrito se generarán aquí dinámicamente -->
+                </div>
 
-        <!-- Resumen del carrito -->
-        <div class="mt-5">
-            <h3 class="text-secondary">Resumen</h3>
-            <p id="total" class="fs-5 fw-bold text-dark">Total: $0.00</p>
-            <button class="btn btn-success">Finalizar compra</button>
+            </div>
+            <div class="columna-orden">
+                <!-- Resumen del carrito -->
+                <div id="resumenPedido" class="mt-2">
+                
+                </div>
+            </div>
         </div>
     </main>
     <!-- Flexbox container para el alineamiento de toasts -->
