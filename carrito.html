@@ -17,17 +17,24 @@
         <h1 class="text-center mb-5 text-secondary">Mi Carrito</h1>
 
         <div class="contenerdor-flex">
+
             <div class="columna-perfumes">
-                <!-- Contenedor del carrito -->
-                <div id="carrito" class="row-perfumes row row-cols-1 g-4">
+                <div id="carrito" class="scrollable row-perfumes row row-cols-1 g-4">
                     <!-- Las tarjetas de perfumes en el carrito se generarán aquí dinámicamente -->
                 </div>
 
             </div>
             <div class="columna-orden">
-                <!-- Resumen del carrito -->
-                <div id="resumenPedido" class="mt-2">
-                
+                <div id="resumenPedido" class="resumenPedido">
+                    <div id="tituloPedido">
+                        <!-- resumen compra y productos -->
+                    </div>
+                    <div id="resumenCards" class="resumenScroll">
+                        <!-- tarjetas resumen por producto -->
+                    </div>
+                    <div id="resumenTotales">
+                        <!--  totales y botones de compra -->
+                    </div>
                 </div>
             </div>
         </div>
@@ -45,16 +52,23 @@
                     aria-label="Close"></button>
             </div>
         </div>
+        <div id="miToast" class="toast align-items-center text-white bg-primary border-0" role="alert" aria-live="assertive"
+            aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    Perfume agregado al carrito.
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+        </div>
     </div>
 
     <div id="footer-placeholder"></div>
 
     <script>
         // Cargar footer y navbar
-        fetch("./recursos/footer.html")
-            .then(response => response.text())
-            .then(data => document.getElementById("footer-placeholder").innerHTML = data);
-
+        
         fetch("./recursos/navbar.html")
             .then(response => response.text())
             .then(data => document.getElementById("navbar-placeholder").innerHTML = data);            

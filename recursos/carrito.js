@@ -53,66 +53,83 @@ function eliminarElementoCarrito(titulo) {
 }
 
 function renderCarrito() {
-    const carritoContainer = document.getElementById('carrito');
-    const resumenContainer = document.getElementById('resumenPedido');
-    if (!carritoContainer || !resumenContainer) return;
+  const carritoContainer = document.getElementById('carrito');
+  const tituloPedido   = document.getElementById('tituloPedido');
+  const resumenCards     = document.getElementById('resumenCards');
+  const resumenTotales   = document.getElementById('resumenTotales');
+  if (!carritoContainer || !tituloPedido || !resumenCards || !resumenTotales) return;
 
-    carritoContainer.innerHTML = "";
-    resumenContainer.innerHTML = "";
+  carritoContainer.innerHTML = '';
+  tituloPedido.innerHTML   = '';
+  resumenCards.innerHTML     = '';
+  resumenTotales.innerHTML   = '';
 
-    const carrito = cargarCarrito();
-    const agrupado = {};
-    carrito.forEach(item => {
-        if (!agrupado[item.titulo]) {
-            agrupado[item.titulo] = { ...item, cantidad: 0 };
-        }
-        agrupado[item.titulo].cantidad++;
-    });
+  const carrito = cargarCarrito();
+  const agrupado = {};
+  carrito.forEach(item => {
+    if (!agrupado[item.titulo]) {
+      agrupado[item.titulo] = { ...item, cantidad: 0 };
+    }
+    agrupado[item.titulo].cantidad++;
+  });
 
-    let totalItems = 0;
-    let resumenHTML = `
-        <h3 class="text-secondary">Resumen de tu pedido</h3>
+  let totalItems = 0;
+  tituloPedido.innerHTML = `
+        <h6>RESUMEN DE ORDEN</h6>
     `;
 
-    Object.values(agrupado).forEach(element => {
-        totalItems += element.cantidad;
+  Object.values(agrupado).forEach(el => {
+    totalItems += el.cantidad;
 
-        // Tarjeta
-        const col = document.createElement('div');
-        col.className = 'col';
-        col.innerHTML = `
-            <div class="gallery-item card p-2 shadow-sm bg-dark text-white">
-                <img src="${element.img}" class="img-fluid rounded mb-2" alt="${element.titulo}">
-                <div class="item-description">
-                    <h5>${element.titulo}</h5>
-                    <p>${element.descripcion}</p>
-                    <p><strong>Cantidad:</strong> ${element.cantidad}</p>
-                </div>
-                <div class="d-flex justify-content-center gap-2 mt-2">
-                    <button class="btn btn-danger btn-sm" onclick="eliminarElementoCarrito('${encodeURIComponent(element.titulo)}')">
-                        <i class="bi bi-dash"></i> Quitar
-                    </button>
-                    <button class="btn btn-success btn-sm" onclick="agregarAlCarrito('${encodeURIComponent(element.titulo)}')">
-                        <i class="bi bi-plus"></i> Agregar
-                    </button>
-                </div>
+    // 1) Tarjeta en la columna de productos
+    carritoContainer.innerHTML += `
+      <div class="col-12">
+        <div class="card mb-3 bg-dark text-white" w-100">
+          <div class="row g-2 h-100">
+            <div class="col-4">
+              <img src="${el.img}" class="img-fluid rounded-start" alt="${el.titulo}">
             </div>
-        `;
-        carritoContainer.appendChild(col);
+            <div class="col-8 d-flex flex-column h-100">
+              <div class="card-body p-2 d-flex flex-column h-100">
+                <h5 class="card-title mb-1">${el.titulo}</h5>
+                <p class="card-text mb-1">${el.descripcion}</p>
 
-        // Descripción en resumen
-        resumenHTML += `
-            <p><strong>${element.titulo}</strong>: ${element.descripcion} (x${element.cantidad})</p>
-        `;
-    });
-
-    resumenHTML += `
-        <p class="fs-5 fw-bold text-dark">Total: ${totalItems} perfume(s)</p>
-        <button class="btn btn-success">Finalizar compra</button>
-        <a href="./galeriaC.html" class="btn btn-success">Regresar</a>
+                <!-- Botones al fondo derecha -->
+                <div class="d-flex flex-column gap-2 mt-auto align-items-end">
+                  <button class="btn-carrito btn btn-danger btn-sm"
+                          onclick="eliminarElementoCarrito('${encodeURIComponent(el.titulo)}')">
+                    <i class="bi bi-trash-fill"></i> Quitar
+                  </button>
+                  <button class="btn-carrito btn btn-success btn-sm"
+                          onclick="agregarAlCarrito('${encodeURIComponent(el.titulo)}')">
+                    <i class="bi bi-bag-plus-fill"></i> Agregar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
     `;
 
-    resumenContainer.innerHTML = resumenHTML;
+    // 2) Tarjeta en el resumen interno
+    resumenCards.innerHTML += `
+      <div class="card mb-3 bg-light text-dark">
+        <div class="card-body p-2">
+          <h6 class="card-title mb-1">${el.titulo}</h6>
+          <span class="badge bg-secondary">Cantidad: ${el.cantidad}</span>
+        </div>
+      </div>
+    `;
+  });
+
+  // 3) Totales siempre fijos abajo
+  resumenTotales.innerHTML = `
+    <p class="fs-5 fw-bold text-dark">Total de productos: ${totalItems}</p>
+    <p class="fs-5 fw-bold text-dark">Total a pagar: $0.00</p>
+    <button class="btn btn-success me-2">Finalizar compra</button>
+    <a href="./galeriaC.html" class="btn btn-secondary">Regresar</a>
+  `;
 }
 
 
