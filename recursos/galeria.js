@@ -23,7 +23,7 @@ function cargar() {
 // Referencias del DOM (inicialmente vacías)
 let galeria = document.querySelector('.row');
 let btnAgregar = document.getElementById('btnAgregar');
-let modal, formPerfume, inputImg, inputTitulo, inputDescripcion;
+let modal, formPerfume, inputImg, inputTitulo, inputDescripcion, inputPrecio;
 
 // Render de la galería
 function renderGaleria() {
@@ -41,6 +41,7 @@ function renderGaleria() {
                 <div class="item-description">
                     <h5>${element.titulo}</h5>
                     <p>${element.descripcion}</p>
+                    <p class="bg-white text-muted">Precio: $${element.precio}</p>
                 </div>
             </div>
         `;
@@ -73,12 +74,14 @@ fetch("./recursos/modal.html")
         modal = new bootstrap.Modal(document.getElementById('modalPerfume'));
         formPerfume = document.getElementById('formPerfume');
         inputImg = document.getElementById('perfumeImg');
+        inputPrecio = document.getElementById('perfumePrecio');
         inputTitulo = document.getElementById('perfumeTitulo');
         inputDescripcion = document.getElementById('perfumeDescripcion');
 
         btnAgregar.addEventListener('click', () => {
             editIndex = null;
             formPerfume.reset();
+            inputImg.value = "";
             document.getElementById('modalPerfumeLabel').textContent = "Agregar Perfume";
             modal.show();
         });
@@ -89,10 +92,11 @@ fetch("./recursos/modal.html")
             const nuevoPerfume = {
                 img: inputImg.value.trim(),
                 titulo: inputTitulo.value.trim(),
-                descripcion: inputDescripcion.value.trim()
+                descripcion: inputDescripcion.value.trim(),
+                precio: inputPrecio.value.trim()
             };
 
-            if (!nuevoPerfume.img || !nuevoPerfume.titulo || !nuevoPerfume.descripcion) {
+            if (!nuevoPerfume.img || !nuevoPerfume.titulo || !nuevoPerfume.descripcion || !nuevoPerfume.precio) {
                 alert("Todos los campos son obligatorios.");
                 return;
             }
