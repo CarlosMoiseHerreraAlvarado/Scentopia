@@ -54,37 +54,39 @@ function eliminarElementoCarrito(titulo) {
 
 function renderCarrito() {
   const carritoContainer = document.getElementById('carrito');
-  const tituloPedido   = document.getElementById('tituloPedido');
+  const tituloPedido     = document.getElementById('tituloPedido');
   const resumenCards     = document.getElementById('resumenCards');
   const resumenTotales   = document.getElementById('resumenTotales');
   if (!carritoContainer || !tituloPedido || !resumenCards || !resumenTotales) return;
 
   carritoContainer.innerHTML = '';
-  tituloPedido.innerHTML   = '';
-  resumenCards.innerHTML     = '';
-  resumenTotales.innerHTML   = '';
+  tituloPedido.innerHTML    = '<h6>RESUMEN DE ORDEN</h6>';
+  resumenCards.innerHTML    = '';
+  resumenTotales.innerHTML  = '';
 
   const carrito = cargarCarrito();
   const agrupado = {};
   carrito.forEach(item => {
-    if (!agrupado[item.titulo]) {
-      agrupado[item.titulo] = { ...item, cantidad: 0 };
-    }
+    if (!agrupado[item.titulo]) agrupado[item.titulo] = { ...item, cantidad: 0 };
     agrupado[item.titulo].cantidad++;
   });
 
   let totalItems = 0;
-  tituloPedido.innerHTML = `
-        <h6>RESUMEN DE ORDEN</h6>
-    `;
+  let totalPrice = 0;
 
   Object.values(agrupado).forEach(el => {
-    totalItems += el.cantidad;
+    // Limpio el string para quedarme solo con números y punto decimal
+    const raw = String(el.precio).replace(/[^0-9.-]+/g, '');
+    const unitPrice = parseFloat(raw) || 0;
+    const subtotal  = unitPrice * el.cantidad;
 
-    // 1) Tarjeta en la columna de productos
+    totalItems += el.cantidad;
+    totalPrice += subtotal;
+
+    // 1) Productos con precio y subtotal
     carritoContainer.innerHTML += `
       <div class="col-12">
-        <div class="card mb-3 bg-dark text-white" w-100">
+        <div class="card mb-3 bg-dark text-white w-100">
           <div class="row g-2 h-100">
             <div class="col-4">
               <img src="${el.img}" class="img-fluid rounded-start" alt="${el.titulo}">
@@ -93,8 +95,8 @@ function renderCarrito() {
               <div class="card-body p-2 d-flex flex-column h-100">
                 <h5 class="card-title mb-1">${el.titulo}</h5>
                 <p class="card-text mb-1">${el.descripcion}</p>
-
-                <!-- Botones al fondo derecha -->
+                <p class="mb-1">Precio unitario: $${unitPrice.toFixed(2)}</p>
+                <p class="mb-2">Subtotal (${el.cantidad}×): $${subtotal.toFixed(2)}</p>
                 <div class="d-flex flex-column gap-2 mt-auto align-items-end">
                   <button class="btn-carrito btn btn-danger btn-sm"
                           onclick="eliminarElementoCarrito('${encodeURIComponent(el.titulo)}')">
@@ -109,28 +111,32 @@ function renderCarrito() {
             </div>
           </div>
         </div>
-    </div>
+      </div>
     `;
 
-    // 2) Tarjeta en el resumen interno
+    // 2) Resumen interno con unidades, unitario y subtotal
     resumenCards.innerHTML += `
       <div class="card mb-3 bg-light text-dark">
         <div class="card-body p-2">
           <h6 class="card-title mb-1">${el.titulo}</h6>
-          <span class="badge bg-secondary">Cantidad: ${el.cantidad}</span>
+          <span class="badge bg-secondary">Cant: ${el.cantidad}</span>
+          <span class="badge bg-secondary">Unit: $${unitPrice.toFixed(2)}</span>
+          <span class="badge bg-secondary">Sub: $${subtotal.toFixed(2)}</span>
         </div>
       </div>
     `;
   });
 
-  // 3) Totales siempre fijos abajo
+  // 3) Totales fijos abajo
   resumenTotales.innerHTML = `
     <p class="fs-5 fw-bold text-dark">Total de productos: ${totalItems}</p>
-    <p class="fs-5 fw-bold text-dark">Total a pagar: $0.00</p>
+    <p class="fs-5 fw-bold text-dark">Total a pagar: $${totalPrice.toFixed(2)}</p>
     <button class="btn btn-success me-2">Finalizar compra</button>
     <a href="./galeriaC.html" class="btn btn-secondary">Regresar</a>
   `;
 }
+
+
 
 
 document.addEventListener("DOMContentLoaded", renderCarrito);
