@@ -8,283 +8,44 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <link rel="stylesheet" href="./recursos/style.css">
-    <style>
-
-    </style>
 </head>
 
 <body class="body">
     <div id="navbar-placeholder"></div>
-    <main class="container my-5" style="max-width: 1400px;">
-        <h1 class="text-center mb-5 text-secondary">Nuestra Colección Frutal</h1>
-        <p class="text-center text-muted lead text-secondary">Descubre la esencia de la naturaleza en cada botella. Pasa
-            el cursor
-            sobre cada imagen para conocer su aroma.</p>
+    <div id="modal-placeholder"></div>
 
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4">
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/fresa.jpg" alt="Perfume de Fresa">
-                    <div class="item-description">
-                        <h5>Aroma a Fresa Silvestre</h5>
-                        <p>Una fragancia dulce y juguetona con notas de fresas recién cortadas y un toque de vainilla.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/limon.jpg" alt="Perfume de Limón">
-                    <div class="item-description">
-                        <h5>Esencia Cítrica de Limón</h5>
-                        <p>Un perfume vibrante y energizante, con el frescor del limón siciliano y un fondo almizclado.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/durazno.jpg" alt="Perfume de Durazno">
-                    <div class="item-description">
-                        <h5>Fragancia de Durazno Suave</h5>
-                        <p>Un aroma delicado y aterciopelado que captura la dulzura del durazno maduro bajo el sol.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/uva.jpg" alt="Perfume de Uva">
-                    <div class="item-description">
-                        <h5>Perfume de Uva Moscatel</h5>
-                        <p>Un perfume sofisticado con notas de uva jugosa y toques de bayas rojas y flores blancas.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/sandia.jpg" alt="Perfume de Sandía">
-                    <div class="item-description">
-                        <h5>Aroma a Sandía Fresca</h5>
-                        <p>Una fragancia refrescante e hidratante, perfecta para días calurosos y momentos de ocio.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/manzana.jpg" alt="Perfume de Manzana">
-                    <div class="item-description">
-                        <h5>Manzana Verde Crujiente</h5>
-                        <p>Un perfume con la frescura y el aroma de una manzana verde recién cortada, lleno de
-                            vitalidad.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/cereza.jpg" alt="Perfume de Cereza">
-                    <div class="item-description">
-                        <h5>Esencia de Cereza Dulce</h5>
-                        <p>Un aroma intenso y seductor con el dulzor de la cereza y matices de almendra y licor.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/mango.jpg" alt="Perfume de Mango">
-                    <div class="item-description">
-                        <h5>Fragancia Exótica de Mango</h5>
-                        <p>Un perfume tropical y vibrante que evoca los sabores del verano con notas de mango y
-                            maracuyá.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/kiwi.jpg" alt="Perfume de Kiwi">
-                    <div class="item-description">
-                        <h5>Aroma de Kiwi Fresco</h5>
-                        <p>Una fragancia refrescante y ligeramente ácida, con un toque de dulzura exótica y energizante.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/piña.jpg" alt="Perfume de Piña">
-                    <div class="item-description">
-                        <h5>Perfume Tropical de Piña</h5>
-                        <p>Una fragancia que te transporta a la playa, con el aroma dulce y tropical de la piña colada.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/arandanoNormal.jpg" alt="Perfume de Arándano">
-                    <div class="item-description">
-                        <h5>Perfume de Arándano</h5>
-                        <p>Un aroma agridulce y vibrante, ideal para quienes buscan una fragancia única y refrescante.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/melon.jpg" alt="Perfume de Melón" class="img-clickable" data-bs-toggle="modal"
-                        data-bs-target="#imageModal" data-bs-img="./img/melon.jpg" data-bs-title="Aroma de Melón"
-                        data-bs-description="Un perfume fresco y dulce con notas suaves de melón y limón.">
-                    <div class="item-description">
-                        <h5>Aroma de Melón</h5>
-                        <p>Un perfume fresco y dulce con notas suaves de melón y limón.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/coco.jpg" alt="Perfume de Coco">
-                    <div class="item-description">
-                        <h5>Esencia de Coco Tropical</h5>
-                        <p>Un perfume que evoca la playa y el verano, con el dulce aroma del coco y toques de vainilla.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/granada.jpg" alt="Perfume de Granada">
-                    <div class="item-description">
-                        <h5>Fragancia de Granada Exótica</h5>
-                        <p>Un aroma sofisticado y afrutado, con la frescura de la granada y toques de especias suaves.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/higo.jpg" alt="Perfume de Higo">
-                    <div class="item-description">
-                        <h5>Aroma de Higo y Cítricos</h5>
-                        <p>Una fragancia elegante con la dulzura del higo y notas frescas de hojas verdes y limón.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/albaricoque.jpg" alt="Perfume de Albaricoque">
-                    <div class="item-description">
-                        <h5>Esencia de Albaricoque</h5>
-                        <p>Un perfume suave y dulce, con el delicado aroma del albaricoque maduro y un toque de miel.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/pera.jpg" alt="Perfume de Pera">
-                    <div class="item-description">
-                        <h5>Fragancia de Pera Jugosa</h5>
-                        <p>Un aroma ligero y refrescante, perfecto para el día a día, con notas de pera y jazmín.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/frambuesa.jpg" alt="Perfume de Frambuesa">
-                    <div class="item-description">
-                        <h5>Aroma de Frambuesa</h5>
-                        <p>Una fragancia dulce y femenina que captura el aroma de las frambuesas recién recogidas.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/lichi.jpg" alt="Perfume de Lichi">
-                    <div class="item-description">
-                        <h5>Perfume Exótico de Lichi</h5>
-                        <p>Un aroma floral y afrutado, lleno de misterio y exotismo, con notas de lichi y peonía.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/maracuya.jpg" alt="Perfume de Maracuyá">
-                    <div class="item-description">
-                        <h5>Aroma de Maracuyá</h5>
-                        <p>Una fragancia cítrica y tropical que te llena de energía y optimismo con su aroma único.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/mora.jpg" alt="Perfume de Mora">
-                    <div class="item-description">
-                        <h5>Aroma de Mora</h5>
-                        <p>Un perfume vibrante y dulce, con la intensidad de la mora y un toque de violeta.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/arandanos.jpg" alt="Perfume de Arándano Rojo">
-                    <div class="item-description">
-                        <h5>Perfume de Arándano Rojo</h5>
-                        <p>Una fragancia fresca y ligeramente ácida, con un toque de dulzura que evoca el otoño.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/guayaba.jpg" alt="Perfume de Guayaba">
-                    <div class="item-description">
-                        <h5>Esencia Tropical de Guayaba</h5>
-                        <p>Un aroma exótico y cremoso, con la dulzura de la guayaba y toques de sándalo.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/lima.jpg" alt="Perfume de Lima">
-                    <div class="item-description">
-                        <h5>Perfume de Lima</h5>
-                        <p>Una fragancia cítrica y refrescante, ideal para quienes buscan una esencia pura y ligera.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="gallery-item">
-                    <img src="./img/mandarina.jpg" alt="Perfume de Mandarina">
-                    <div class="item-description">
-                        <h5>Aroma de Mandarina</h5>
-                        <p>Un perfume que despierta los sentidos con la dulzura y el frescor de la mandarina.</p>
-                    </div>
-                </div>
-            </div>
+    <main class="container my-5" style="max-width: 1400px;">
+        <h1 class="titulo text-center mb-5 text-secondary">Nuestra Colección Frutal</h1>
+        <p class="subtitulo text-center text-muted lead text-secondary">Descubre la esencia de la naturaleza en cada botella. Pasa
+            el cursor
+            sobre cada imagen para conocer su aroma.
+        </p>
+        <div>
+            <button id="btnAgregar" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Agregar Perfume</button>
+        </div>
+
+        <div id="galeria" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4">
+            <!-- Las tarjetas de perfumes se generarán aquí dinámicamente -->
         </div>
     </main>
 
-    <footer class="bg-dark text-white text-center py-3 mt-5">
-        <div class="container">
-            <p class="mb-2">&copy; 2025 Scentopia. Todos los derechos reservados.</p>
+    <div id="footer-placeholder"></div>
 
-            <div class="d-flex justify-content-center gap-3">
-                <a href="https://instagram.com" target="_blank" class="text-white fs-4">
-                    <i class="bi bi-instagram"></i>
-                </a>
-                <a href="https://facebook.com" target="_blank" class="text-white fs-4">
-                    <i class="bi bi-facebook"></i>
-                </a>
-                <a href="https://x.com" target="_blank" class="text-white fs-4">
-                    <i class="bi bi-twitter-x"></i>
-                </a>
-                <a href="https://vsco.co" target="_blank" class="text-white fs-4">
-                    <i class="bi bi-camera"></i>
-                </a>
-            </div>
-        </div>
-    </footer>
-
-    <script>fetch("./recursos/navbar.html").then(response => response.text()).then(data => { document.getElementById("navbar-placeholder").innerHTML = data; });</script>
+    <script>fetch("./recursos/footer.html").then(response => response.text()).then(data => { document.getElementById("footer-placeholder").innerHTML = data; });</script>
+    <script src="./recursos/js/Login.js"></script>
+<script>
+  fetch("./recursos/navbar.html")
+    .then(r => r.text())
+    .then(html => {
+      document.getElementById("navbar-placeholder").innerHTML = html;
+      renderUserArea(); // <-- importante
+    });
+</script>
+    <script>fetch("./recursos/modal.html").then(response => response.text()).then(data => { document.getElementById("modal-placeholder").innerHTML = data; });</script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./recursos/galeria.js"></script>
+    <script src="./recursos/cargarFuentes.js"></script>
 </body>
 
 </html>
