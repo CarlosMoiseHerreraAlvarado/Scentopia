@@ -12,24 +12,28 @@
 
 <body class="body">
     <div id="navbar-placeholder"></div>
+    <div id="header-placeholder"></div>
 
-    <main class="container my-5" style="max-width: 1400px;">
-        <h1 class="text-center mb-5 text-secondary">Mi Carrito</h1>
-
+    <main class="container" style="max-width: 1400px;">
+        <!-- Título alineado con columna de productos -->
+        <div class="row">
+            <div>
+                <h1 class="titulo alineado mt-5 text-secondary">Mi Carrito</h1>
+            </div>
+        </div>
         <div class="contenerdor-flex">
-
             <div class="columna-perfumes">
+                <div id="tituloProducto"></div>
                 <div id="carrito" class="scrollable row-perfumes row row-cols-1 g-4">
                     <!-- Las tarjetas de perfumes en el carrito se generarán aquí dinámicamente -->
                 </div>
-
             </div>
             <div class="columna-orden">
-                <div id="resumenPedido" class="resumenPedido">
+                <div id="resumenPedido" class=" resumenPedido">
                     <div id="tituloPedido">
                         <!-- resumen compra y productos -->
                     </div>
-                    <div id="resumenCards" class="resumenScroll">
+                    <div id="resumenCards" class=" resumenScroll">
                         <!-- tarjetas resumen por producto -->
                     </div>
                     <div id="resumenTotales">
@@ -71,11 +75,19 @@
         
         fetch("./recursos/navbar.html")
             .then(response => response.text())
-            .then(data => document.getElementById("navbar-placeholder").innerHTML = data);            
+            .then(data => document.getElementById("navbar-placeholder").innerHTML = data);
+        fetch("./recursos/header.html")
+                .then(response => response.text())
+                .then(data => document.getElementById("header-placeholder").innerHTML = data);
+        fetch("./recursos/footer.html")
+            .then(response => response.text())
+            .then(data => document.getElementById("footer-placeholder").innerHTML = data);
+            
     </script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="./recursos/carrito.js"></script>
+    <script src="./recursos/cargarFuentes.js"></script>
 </body>
 
 </html>

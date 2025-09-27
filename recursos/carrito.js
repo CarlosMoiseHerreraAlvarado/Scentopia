@@ -54,13 +54,15 @@ function eliminarElementoCarrito(titulo) {
 
 function renderCarrito() {
   const carritoContainer = document.getElementById('carrito');
+  const tituloProducto = document.getElementById('tituloProducto');
   const tituloPedido     = document.getElementById('tituloPedido');
   const resumenCards     = document.getElementById('resumenCards');
   const resumenTotales   = document.getElementById('resumenTotales');
   if (!carritoContainer || !tituloPedido || !resumenCards || !resumenTotales) return;
 
   carritoContainer.innerHTML = '';
-  tituloPedido.innerHTML    = '<h6>RESUMEN DE ORDEN</h6>';
+  tituloProducto.innerHTML    = '<h6 class="titulo-perfume" >PERFUMES EN TU CARRITO</h6>';
+  tituloPedido.innerHTML    = '<h6 class="titulo-perfume" >RESUMEN DE ORDEN</h6>';
   resumenCards.innerHTML    = '';
   resumenTotales.innerHTML  = '';
 
@@ -86,23 +88,23 @@ function renderCarrito() {
     // 1) Productos con precio y subtotal
     carritoContainer.innerHTML += `
       <div class="col-12">
-        <div class="card mb-3 bg-dark text-white w-100">
+        <div class="card color mb-3 bg-dark text-white w-100">
           <div class="row g-2 h-100">
             <div class="col-4">
               <img src="${el.img}" class="img-fluid rounded-start" alt="${el.titulo}">
             </div>
             <div class="col-8 d-flex flex-column h-100">
-              <div class="card-body p-2 d-flex flex-column h-100">
-                <h5 class="card-title mb-1">${el.titulo}</h5>
-                <p class="card-text mb-1">${el.descripcion}</p>
-                <p class="mb-1">Precio unitario: $${unitPrice.toFixed(2)}</p>
-                <p class="mb-2">Subtotal (${el.cantidad}×): $${subtotal.toFixed(2)}</p>
-                <div class="d-flex flex-column gap-2 mt-auto align-items-end">
+              <div class=" card-body p-2 d-flex flex-column h-100">
+                <h5 class="titulo-perfume card-title mb-1">${el.titulo}</h5>
+                <p class="subtitulo2 card-text mb-1">${el.descripcion}</p>
+                <p class="subtitulo2 mb-1">Precio unitario: $${unitPrice.toFixed(2)}</p>
+                <p class="subtitulo2 mb-2">Subtotal (${el.cantidad}×): $${subtotal.toFixed(2)}</p>
+                <div class="subtitulo2 d-flex flex-column gap-2 mt-auto align-items-end">
                   <button class="btn-carrito btn btn-danger btn-sm"
                           onclick="eliminarElementoCarrito('${encodeURIComponent(el.titulo)}')">
                     <i class="bi bi-trash-fill"></i> Quitar
                   </button>
-                  <button class="btn-carrito btn btn-success btn-sm"
+                  <button class="subtitulo2 btn-carrito btn btn-success btn-sm"
                           onclick="agregarAlCarrito('${encodeURIComponent(el.titulo)}')">
                     <i class="bi bi-bag-plus-fill"></i> Agregar
                   </button>
@@ -118,10 +120,10 @@ function renderCarrito() {
     resumenCards.innerHTML += `
       <div class="card mb-3 bg-light text-dark">
         <div class="card-body p-2">
-          <h6 class="card-title mb-1">${el.titulo}</h6>
-          <span class="badge bg-secondary">Cant: ${el.cantidad}</span>
-          <span class="badge bg-secondary">Unit: $${unitPrice.toFixed(2)}</span>
-          <span class="badge bg-secondary">Sub: $${subtotal.toFixed(2)}</span>
+          <h6 class="titulo-perfume card-title mb-1">${el.titulo}</h6>
+          <span class="subtitulo2 badge bg-secondary">Cant: ${el.cantidad}</span>
+          <span class="subtitulo2 badge bg-secondary">Unit: $${unitPrice.toFixed(2)}</span>
+          <span class="subtitulo2 badge bg-secondary">Sub: $${subtotal.toFixed(2)}</span>
         </div>
       </div>
     `;
@@ -129,20 +131,24 @@ function renderCarrito() {
 
   // 3) Totales fijos abajo
   resumenTotales.innerHTML = `
-    <p class="fs-5 fw-bold text-dark">Total de productos: ${totalItems}</p>
-    <p class="fs-5 fw-bold text-dark">Total a pagar: $${totalPrice.toFixed(2)}</p>
-    <button class="btn btn-success me-2">Finalizar compra</button>
-    <a href="./galeriaC.html" class="btn btn-secondary">Regresar</a>
+    <p class="titulo-perfume fs-5 fw-bold text-dark">Total de productos: ${totalItems}</p>
+    <p class="titulo-perfume fs-5 fw-bold text-dark">Total a pagar: $${totalPrice.toFixed(2)}</p>
+    <button class="subtitulo2 btn btn-success me-2">Finalizar compra</button>
+    <a href="./galeriaC.html" class="subtitulo2 btn btn-secondary">Regresar</a>
   `;
 }
 
 
 
+document.addEventListener("DOMContentLoaded", () => {
+  
+  renderCarrito();
+});
 
-document.addEventListener("DOMContentLoaded", renderCarrito);
 
 window.addEventListener("storage", (event) => {
     if (event.key === CARRITO_KEY) {
         renderCarrito();
+        
     }
 });

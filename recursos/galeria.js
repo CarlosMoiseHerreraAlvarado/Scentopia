@@ -39,8 +39,8 @@ function renderGaleria() {
             </div>
                 <img src="${element.img}" class="img-fluid rounded mb-2" alt="${element.titulo}">
                 <div class="item-description">
-                    <h5>${element.titulo}</h5>
-                    <p>${element.descripcion}</p>
+                    <h5 class="titulo-perfume">${element.titulo}</h5>
+                    <p class="subtitulo2">${element.descripcion}</p>
                     <p class="bg-white text-muted">Precio: $${element.precio}</p>
                 </div>
             </div>
