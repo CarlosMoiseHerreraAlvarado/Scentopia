@@ -11,9 +11,11 @@
                 <form id="formPerfume">
                     <div class="mb-3">
                         <label for="perfumeImg" class="form-label">Imagen</label>
-                        <input type="text" class="form-control" id="perfumeImg" placeholder="URL de la imagen" required>
-                        <input type="file" class="btn btn-secondary mt-2" id="btnSeleccionarImg"
-                            value="Seleccionar Imagen">
+                        <input type="file" class="form-control" id="perfumeImg" placeholder="URL de la imagen">
+                        <div class="galery-item">
+                            <img id="vistaPrevia" class="img-fluid rounded mt-2" style="display:none;">
+                        </div>
+
                     </div>
                     <div class="mb-3">
                         <label for="perfumeTitulo" class="form-label">Título</label>
@@ -27,7 +29,8 @@
                     </div>
                     <div class="mb-3">
                         <label for="perfumePrecio" class="form-label">Precio</label>
-                        <input type="number" class="form-control" id="perfumePrecio" placeholder="Escribe el precio" required>
+                        <input type="number" class="form-control" id="perfumePrecio" placeholder="Escribe el precio"
+                            required>
                     </div>
                 </form>
             </div>
