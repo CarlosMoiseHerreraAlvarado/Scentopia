@@ -15,6 +15,16 @@
     color: var(--text-color);
 }
 
+/* Estilo para galería de cliente (soluciona el footer)*/
+.body#cliente {
+    display: flex;
+    flex-direction: column;
+}
+
+#cliente main {
+    flex: 1;
+}
+
 .navbar {
     background-color: rgba(0, 0, 0, 0.7) !important;
     backdrop-filter: blur(10px);
@@ -143,7 +153,8 @@ footer {
 }
 
 .bg-white {
-    background-color: rgba(255, 255, 255, 1); /* blanco sólido */
+    background-color: rgba(255, 255, 255, 1);
+    /* blanco sólido */
 }
 
 /*FUENTES*/
@@ -182,7 +193,7 @@ footer {
 }
 
 /*Galeria cliente btn agregar al carrito*/
-.gallery-item .btnAgregarCarrito{
+.gallery-item .btnAgregarCarrito {
     background-color: #ff6347;
     border-radius: 8px;
     font-weight: bold;
@@ -201,7 +212,7 @@ footer {
     font-size: 1.2rem;
     height: 100%;
     font-weight: bold;
-    background-color:#a98b71;
+    background-color: #a98b71;
     padding: 1rem;
     min-height: 80px;
     transition: box-shadow 0.3s ease, transform 0.2s ease;
@@ -270,7 +281,7 @@ footer {
     border: none;
 }
 
-.resumenColorCards{
+.resumenColorCards {
     background: #e4a269b4;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.02);
 }
@@ -354,24 +365,27 @@ footer {
     border-radius: 8px;
 }
 
-#tituloProducto{
+#tituloProducto {
     position: sticky;
     top: 0;
     z-index: 2;
     padding: 12px 16px;
 }
+
 #tituloPedido {
     position: sticky;
     top: 0;
     z-index: 2;
     padding: 12px 16px;
 }
+
 /*scroll solamente vertical en productos*/
-#carrito{
+#carrito {
     overflow-y: auto;
-    overflow-x: hidden ;
+    overflow-x: hidden;
     padding-right: 8px;
 }
+
 /*scroll vertical en resumenPedido*/
 #resumenPedido {
     flex-grow: 1;
@@ -380,21 +394,21 @@ footer {
     padding-right: 8px;
 }
 
-.resumenPedido{
+.resumenPedido {
     display: flex;
     flex-direction: column;
     height: 100%;
     padding-right: 8px;
 }
 
-.resumenScroll{
+.resumenScroll {
     flex-grow: 1;
     overflow-y: auto;
     overflow-x: hidden;
     padding-right: 8px;
 }
 
-#resumenTotales{
+#resumenTotales {
     flex-shrink: 0;
     padding-top: 1rem;
     border-top: 1px solid rgba(255, 255, 255, 0.3);

@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="./recursos/style.css">
 </head>
 
-<body class="body">
+<body id="cliente" class="body">
     <div id="navbar-placeholder"></div>
 
     <main class="container my-5" style="max-width: 1400px;">
@@ -26,9 +26,9 @@
     </main>
     <!-- Flexbox container para el alineamiento de toasts -->
     <div class="toast-container position-fixed top-0 end-0 p-3">
-    
-        <div id="miToast" class="toast align-items-center text-white bg-primary border-0" role="alert" aria-live="assertive"
-            aria-atomic="true">
+
+        <div id="miToast" class="toast align-items-center text-white bg-primary border-0" role="alert"
+            aria-live="assertive" aria-atomic="true">
             <div class="d-flex">
                 <div class="toast-body">
                     Perfume agregado al carrito.
@@ -42,14 +42,6 @@
     <div id="footer-placeholder"></div>
 
     <script>
-        fetch("./recursos/footer.html")
-            .then(response => response.text())
-            .then(data => document.getElementById("footer-placeholder").innerHTML = data);
-
-        fetch("./recursos/navbar.html")
-            .then(response => response.text())
-            .then(data => document.getElementById("navbar-placeholder").innerHTML = data);
-
         const STORAGE_KEY = 'galeria-perfumes';
 
         function cargar() {
@@ -93,6 +85,10 @@
             }
         });
     </script>
+
+
+    <script>fetch("./recursos/footer.html").then(response => response.text()).then(data => document.getElementById("footer-placeholder").innerHTML = data);</script>
+    <script>fetch("./recursos/navbar.html").then(response => response.text()).then(data => document.getElementById("navbar-placeholder").innerHTML = data);</script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="./recursos/carrito.js"></script>
