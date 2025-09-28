@@ -6,9 +6,11 @@
 }
 
 .body {
-    background: url('/img/fondo2.jpg');
+    background: #a98b71;
     background-size: cover;
-
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    min-height: 100vh;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: var(--text-color);
 }
@@ -142,4 +144,292 @@ footer {
 
 .bg-white {
     background-color: rgba(255, 255, 255, 1); /* blanco sólido */
+}
+
+/*Galeria cliente btn agregar al carrito*/
+.gallery-item .btnAgregarCarrito{
+    background-color: #ff6347;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+/*color de las cards*/
+#carrito .color {
+    background: linear-gradient(to right, #f0834d, rgb(211, 91, 43));
+    backdrop-filter: blur(8px);
+    color: white;
+    border: none;
+}
+
+/* ==== Imágenes dentro de las cards del carrito ==== */
+#carrito .col-4 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+}
+
+#carrito .col-4 img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hacer que la columna derecha use toda la altura de la card */
+#carrito .card .col-8 {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Hacer que el body también se estire */
+#carrito .card .card-body {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    
+}
+.btn-carrito {
+    min-width: 6rem;
+}
+
+/*FUENTES*/
+.titulo {
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.subtitulo{
+    font-family: "Playfair Display", serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+}
+.subtitulo2 {
+    font-family: "Playfair Display", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+}
+.titulo-perfume{
+    font-family: "Lora", serif;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 1.5rem;
+}
+
+/*tienda y domicilio header*/
+.contenedor-tienda{
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    height: 60px;
+    color: black;
+    background-color: #a98b71;
+    padding: 0px;
+}
+
+.colTiendaFisica,
+.colDomicilio {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-width: 300px;
+    justify-content: center;
+    font-size: 1.2rem;
+    height: 100%;
+    font-weight: bold;
+    background-color:#a98b71;
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+.colTiendaFisica:hover,
+.colDomicilio:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+    cursor: pointer;
+}
+
+/*flex domicilio y mapa*/
+.contenerdor-mapa {
+    display: flex;
+    gap: 20px;
+    height: 500px;
+    /* Ajusta según tu diseño */
+}
+
+.columna-mapa,
+.columna-formulario {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.mapa-iframe {
+    flex: 1;
+    display: flex;
+}
+
+.mapa-iframe iframe {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.formulario-direccion {
+    flex: 1;
+    padding: 20px;
+        background: linear-gradient(to right, #ca5e27, rgb(131, 46, 12));
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.formulario-direccion {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+/*carrito*/
+.contenerdor-flex {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.columna-perfumes,
+.columna-orden {
+    flex: 1;
+}
+
+
+/*mi carrito alineado con el flex*/
+.alineado {
+    padding-left: 16px;
+}
+
+/*Carrito flex*/
+.contenerdor-flex {
+    display: flex;
+    gap: 20px;
+    height: 600px;
+
+    background: linear-gradient(to right, #ca5e27, rgb(131, 46, 12));
+    backdrop-filter: blur(8px);
+    color: white;
+}
+
+/*columnas*/
+.columna-perfumes,
+.columna-orden {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+
+
+#tituloProducto{
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 12px 16px;
+}
+#tituloPedido {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 12px 16px;
+}
+/*scroll solamente vertical en productos*/
+#carrito{
+    overflow-y: auto;
+    overflow-x: hidden ;
+    padding-right: 8px;
+}
+/*scroll vertical en resumenPedido*/
+#resumenPedido {
+    flex-grow: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 8px;
+}
+
+.resumenPedido{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding-right: 8px;
+}
+
+.resumenScroll{
+    flex-grow: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 8px;
+}
+
+#resumenTotales{
+    flex-shrink: 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/*scroll personalizado*/
+#carrito,
+#resumenPedido,
+.resumenScroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#carrito::-webkit-scrollbar,
+#resumenPedido::-webkit-scrollbar,
+.resumenScroll::-webkit-scrollbar {
+    width: 0px;
+    height: 0px;
+}
+
+#carrito:hover::-webkit-scrollbar,
+#resumenPedido:hover::-webkit-scrollbar,
+.resumenScroll:hover::-webkit-scrollbar {
+    width: 6px;
+}
+
+#carrito:hover::-webkit-scrollbar-thumb,
+#resumenPedido:hover::-webkit-scrollbar-thumb,
+.resumenScroll:hover::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+#carrito:hover::-webkit-scrollbar-track,
+#resumenPedido:hover::-webkit-scrollbar-track,
+.resumenScroll:hover::-webkit-scrollbar-track {
+    background: transparent;
 }
