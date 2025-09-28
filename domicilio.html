@@ -21,7 +21,6 @@
                 <h1 class="titulo alineado mt-5 text-secondary">Úbicate en el mapa</h1>
             </div>
         </div>
-
         <div class="contenerdor-mapa">
             <div class="columna-mapa">
                 <div class="mapa-iframe">
@@ -35,6 +34,7 @@
 
             <div class="columna-formulario">
                 <form class="formulario-direccion">
+
                     <h2 mb-5>Ingresa tu dirección</h2>
                     <div class="mb-3">
                         <label for="direccion" class="form-label">Calle o avenida</label>
@@ -66,11 +66,35 @@
       renderUserArea(); // <-- importante
     });
 </script>
+    <!--toasts -->
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div id="toastDireccion" class="toast align-items-center text-white bg-danger border-0" role="alert"
+            aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
+            <div class="d-flex">
+                <div class="toast-body">
+                    Por favor completa todos los campos.
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+        <div id="toastDireccion2" class="toast align-items-center text-white bg-success border-0" role="alert"
+            aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
+            <div class="d-flex">
+                <div class="toast-body">
+                    Dirección guardada correctamente.
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="footer-placeholder"></div>
 
     <script>
         // Cargar footer y navbar
-
-       
         fetch("./recursos/header.html")
             .then(response => response.text())
             .then(data => document.getElementById("header-placeholder").innerHTML = data);
@@ -82,6 +106,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="./recursos/js/carrito.js"></script>
+    <script src="./recursos/js/domicilio.js"></script>
     <script src="./recursos/js/cargarFuentes.js"></script>
 </body>
 

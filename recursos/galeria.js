@@ -1,13 +1,9 @@
-// Configuración
 const STORAGE_KEY = 'galeria-perfumes';
 const P = (sel) => document.querySelector(sel);
 
-// Estado inicial
 let perfumes = cargar();
 let editIndex = null;
 
-
-// Funciones de persistencia
 function guardar() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(perfumes));
 }
@@ -20,12 +16,11 @@ function cargar() {
     }
 }
 
-// Referencias del DOM (inicialmente vacías)
 let galeria = document.querySelector('.row');
 let btnAgregar = document.getElementById('btnAgregar');
-let modal, formPerfume, inputImg, inputTitulo, inputDescripcion,inputPrecio;
+let modal, formPerfume, inputImg, inputTitulo, inputDescripcion, inputPrecio, vistaPrevia;
+let imagenBase64 = ""; 
 
-// Render de la galería
 function renderGaleria() {
     galeria.innerHTML = "";
     perfumes.forEach((element, i) => {
@@ -33,10 +28,10 @@ function renderGaleria() {
         col.className = 'col';
         col.innerHTML = `
             <div class="gallery-item card p-2 shadow-sm bg-dark">
-            <div class="d-flex justify-content-between mt-2">
-                <button class="btn btn-warning btn-sm btnEditar" onclick="editarPerfume(${i})">Editar</button>
-                <button class="btn btn-danger btn-sm btnEliminar" onclick="eliminarPerfume(${i})">Eliminar</button>
-            </div>
+                <div class="d-flex justify-content-between mt-2">
+                    <button class="btn btn-warning btn-sm btnEditar" onclick="editarPerfume(${i})">Editar</button>
+                    <button class="btn btn-danger btn-sm btnEliminar" onclick="eliminarPerfume(${i})">Eliminar</button>
+                </div>
                 <img src="${element.img}" class="img-fluid rounded mb-2" alt="${element.titulo}">
                 <div class="item-description">
                     <h5 class="titulo-perfume">${element.titulo}</h5>
@@ -49,7 +44,6 @@ function renderGaleria() {
     });
 }
 
-// CRUD
 function eliminarPerfume(i) {
     perfumes.splice(i, 1);
     guardar();
@@ -59,14 +53,18 @@ function eliminarPerfume(i) {
 function editarPerfume(index) {
     editIndex = index;
     document.getElementById('modalPerfumeLabel').textContent = "Editar Perfume";
-    inputImg.value = perfumes[index].img;
-     inputPrecio = document.getElementById('perfumePrecio');
+
+    vistaPrevia.src = perfumes[index].img;
+    vistaPrevia.style.display = "block";
+    imagenBase64 = perfumes[index].img;
+
     inputTitulo.value = perfumes[index].titulo;
     inputDescripcion.value = perfumes[index].descripcion;
+    inputPrecio.value = perfumes[index].precio;
     modal.show();
 }
 
-// Inicialización del modal via fetch
+// Inicialización del modal
 fetch("./recursos/modal.html")
     .then(response => response.text())
     .then(data => {
@@ -78,11 +76,26 @@ fetch("./recursos/modal.html")
         inputPrecio = document.getElementById('perfumePrecio');
         inputTitulo = document.getElementById('perfumeTitulo');
         inputDescripcion = document.getElementById('perfumeDescripcion');
+        vistaPrevia = document.getElementById('vistaPrevia');
+
+        inputImg.addEventListener('change', (event) => {
+            const archivo = event.target.files[0];
+            if (archivo) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    imagenBase64 = e.target.result;
+                    vistaPrevia.src = imagenBase64;
+                    vistaPrevia.style.display = "block";
+                };
+                reader.readAsDataURL(archivo);
+            }
+        });
 
         btnAgregar.addEventListener('click', () => {
             editIndex = null;
             formPerfume.reset();
-            inputImg.value = "";
+            imagenBase64 = "";
+            vistaPrevia.style.display = "none";
             document.getElementById('modalPerfumeLabel').textContent = "Agregar Perfume";
             modal.show();
         });
@@ -91,13 +104,13 @@ fetch("./recursos/modal.html")
             e.preventDefault();
 
             const nuevoPerfume = {
-                img: inputImg.value.trim(),
+                img: imagenBase64,
                 titulo: inputTitulo.value.trim(),
                 descripcion: inputDescripcion.value.trim(),
                 precio: parseFloat(inputPrecio.value)
             };
 
-             if (!nuevoPerfume.img || !nuevoPerfume.titulo || !nuevoPerfume.descripcion || isNaN(nuevoPerfume.precio)) {
+            if (!nuevoPerfume.img || !nuevoPerfume.titulo || !nuevoPerfume.descripcion || isNaN(nuevoPerfume.precio)) {
                 alert("Todos los campos son obligatorios.");
                 return;
             }
