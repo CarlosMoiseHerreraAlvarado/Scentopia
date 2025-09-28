@@ -146,6 +146,41 @@ footer {
     background-color: rgba(255, 255, 255, 1); /* blanco sólido */
 }
 
+/*FUENTES*/
+.titulo {
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.subtitulo {
+    font-family: "Playfair Display", serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+}
+
+.subtitulo2 {
+    font-family: "Playfair Display", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+}
+
+.titulo-perfume {
+    font-family: "Lora", serif;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 1.5rem;
+}
+
 /*Galeria cliente btn agregar al carrito*/
 .gallery-item .btnAgregarCarrito{
     background-color: #ff6347;
@@ -154,15 +189,93 @@ footer {
     font-size: 1rem;
 }
 
+/*Direccion domicilio*/
+
+/*domicilio header*/
+.colDomicilio {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-width: 300px;
+    justify-content: center;
+    font-size: 1.2rem;
+    height: 100%;
+    font-weight: bold;
+    background-color:#a98b71;
+    padding: 1rem;
+    min-height: 80px;
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.colDomicilio:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+    cursor: pointer;
+}
+
+/*domicilio y mapa*/
+.contenerdor-mapa {
+    display: flex;
+    gap: 20px;
+    height: 500px;
+}
+
+.columna-mapa,
+.columna-formulario {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.mapa-iframe {
+    flex: 1;
+    display: flex;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 1.2);
+}
+
+.mapa-iframe iframe {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.formulario-direccion {
+    flex: 1;
+    padding: 20px;
+    background: #b37d4fb4;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 1.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.no-resize {
+    resize: none;
+    overflow: hidden;
+    height: auto;
+}
+
+/*CARRITO*/
+
 /*color de las cards*/
 #carrito .color {
-    background: linear-gradient(to right, #f0834d, rgb(211, 91, 43));
+    background: #e4a269b4;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 1.2);
     backdrop-filter: blur(8px);
     color: white;
     border: none;
 }
 
-/* ==== Imágenes dentro de las cards del carrito ==== */
+.resumenColorCards{
+    background: #e4a269b4;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.02);
+}
+
+/* imagenes dentro de las cards del carrito*/
 #carrito .col-4 {
     display: flex;
     align-items: center;
@@ -192,126 +305,13 @@ footer {
     display: flex;
     flex-direction: column;
     height: 100%;
-    
+
 }
+
 .btn-carrito {
     min-width: 6rem;
 }
 
-/*FUENTES*/
-.titulo {
-    font-family: "Playfair Display", serif;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-.subtitulo{
-    font-family: "Playfair Display", serif;
-    font-optical-sizing: auto;
-    font-weight: 500;
-    font-style: normal;
-    font-size: 1.4rem;
-    letter-spacing: 0.5px;
-    margin-bottom: 1rem;
-}
-.subtitulo2 {
-    font-family: "Playfair Display", serif;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 1rem;
-    letter-spacing: 0.5px;
-    margin-bottom: 1rem;
-}
-.titulo-perfume{
-    font-family: "Lora", serif;
-    font-weight: 600;
-    font-style: normal;
-    font-size: 1.5rem;
-}
-
-/*tienda y domicilio header*/
-.contenedor-tienda{
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    height: 60px;
-    color: black;
-    background-color: #a98b71;
-    padding: 0px;
-}
-
-.colTiendaFisica,
-.colDomicilio {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    min-width: 300px;
-    justify-content: center;
-    font-size: 1.2rem;
-    height: 100%;
-    font-weight: bold;
-    background-color:#a98b71;
-    transition: box-shadow 0.3s ease, transform 0.2s ease;
-}
-.colTiendaFisica:hover,
-.colDomicilio:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-    transform: translateY(-2px);
-    cursor: pointer;
-}
-
-/*flex domicilio y mapa*/
-.contenerdor-mapa {
-    display: flex;
-    gap: 20px;
-    height: 500px;
-    /* Ajusta según tu diseño */
-}
-
-.columna-mapa,
-.columna-formulario {
-    flex: 1;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-.mapa-iframe {
-    flex: 1;
-    display: flex;
-}
-
-.mapa-iframe iframe {
-    width: 100%;
-    height: 100%;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
-
-.formulario-direccion {
-    flex: 1;
-    padding: 20px;
-        background: linear-gradient(to right, #ca5e27, rgb(131, 46, 12));
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.formulario-direccion {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 20px;
-    background-color: #f8f9fa;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
-}
-
-/*carrito*/
 .contenerdor-flex {
     display: flex;
     gap: 2rem;
@@ -335,7 +335,9 @@ footer {
     gap: 20px;
     height: 600px;
 
-    background: linear-gradient(to right, #ca5e27, rgb(131, 46, 12));
+    background: #b37d4fb4;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 1.2);
     backdrop-filter: blur(8px);
     color: white;
 }
@@ -351,8 +353,6 @@ footer {
     padding: 16px;
     border-radius: 8px;
 }
-
-
 
 #tituloProducto{
     position: sticky;

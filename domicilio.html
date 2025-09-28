@@ -21,7 +21,6 @@
                 <h1 class="titulo alineado mt-5 text-secondary">Úbicate en el mapa</h1>
             </div>
         </div>
-
         <div class="contenerdor-mapa">
             <div class="columna-mapa">
                 <div class="mapa-iframe">
@@ -31,53 +30,40 @@
                         referrerpolicy="no-referrer-when-downgrade">
                     </iframe>
                 </div>
+
             </div>
 
             <div class="columna-formulario">
                 <form class="formulario-direccion">
-                    <h2 mb-5>Ingresa tu dirección</h2>
-                    <div class="mb-3">
-                        <label for="direccion" class="form-label">Calle o avenida</label>
-                        <input type="text" class="form-control" id="direccion" placeholder="Ej. Calle El Mirador">
-                    </div>
-                    <div class="mb-3">
-                        <label for="casa" class="form-label">Número de casa</label>
-                        <input type="text" class="form-control" id="casa" placeholder="Ej. #123">
-                    </div>
-                    <div class="mb-3">
-                        <label for="referencia" class="form-label">Punto de referencia</label>
-                        <textarea class="form-control" id="referencia" rows="3"></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Guardar</button>
                 </form>
 
             </div>
         </div>
     </main>
-    <!-- Flexbox container para el alineamiento de toasts -->
+    <!--toasts -->
     <div class="toast-container position-fixed top-0 end-0 p-3">
-
-        <div id="toastCarrito" class="toast align-items-center text-white bg-primary border-0" role="alert"
-            aria-live="assertive" aria-atomic="true">
+        <div id="toastDireccion" class="toast align-items-center text-white bg-danger border-0" role="alert"
+            aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
             <div class="d-flex">
                 <div class="toast-body">
-                    Perfume eliminado del carrito.
+                    Por favor completa todos los campos.
                 </div>
                 <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
                     aria-label="Close"></button>
             </div>
         </div>
-        <div id="miToast" class="toast align-items-center text-white bg-primary border-0" role="alert"
-            aria-live="assertive" aria-atomic="true">
+        <div id="toastDireccion2" class="toast align-items-center text-white bg-success border-0" role="alert"
+            aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
             <div class="d-flex">
                 <div class="toast-body">
-                    Perfume agregado al carrito.
+                    Dirección guardada correctamente.
                 </div>
                 <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
                     aria-label="Close"></button>
             </div>
         </div>
     </div>
+
 
     <div id="footer-placeholder"></div>
 
@@ -98,6 +84,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="./recursos/carrito.js"></script>
+    <script src="./recursos/domicilio.js"></script>
     <script src="./recursos/cargarFuentes.js"></script>
 </body>
 

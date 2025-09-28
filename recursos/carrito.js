@@ -1,70 +1,82 @@
 const CARRITO_KEY = 'carrito-perfumes';
 
 function cargarCarrito() {
-    try {
-        return JSON.parse(localStorage.getItem(CARRITO_KEY)) ?? [];
-    } catch {
-        return [];
-    }
+  try {
+    return JSON.parse(localStorage.getItem(CARRITO_KEY)) ?? [];
+  } catch {
+    return [];
+  }
 }
 
 function guardarCarrito(carrito) {
-    localStorage.setItem(CARRITO_KEY, JSON.stringify(carrito));
+  localStorage.setItem(CARRITO_KEY, JSON.stringify(carrito));
 }
 
 function agregarAlCarrito(titulo) {
-    titulo = decodeURIComponent(titulo);
+  titulo = decodeURIComponent(titulo);
 
-    const perfumes = JSON.parse(localStorage.getItem('galeria-perfumes')) ?? [];
-    const carrito = cargarCarrito();
-    const perfume = perfumes.find(p => p.titulo === titulo);
+  const perfumes = JSON.parse(localStorage.getItem('galeria-perfumes')) ?? [];
+  const carrito = cargarCarrito();
+  const perfume = perfumes.find(p => p.titulo === titulo);
 
-    if (perfume) {
-        carrito.push(perfume);
-        guardarCarrito(carrito);
-    }
+  if (perfume) {
+    carrito.push(perfume);
+    guardarCarrito(carrito);
+  }
 
-    const toastElement = document.getElementById('miToast');
-    if (toastElement) {
-        const toast = new bootstrap.Toast(toastElement);
-        toast.show();
-    }
+  const toastElement = document.getElementById('miToast');
+  if (toastElement) {
+    const toast = new bootstrap.Toast(toastElement);
+    toast.show();
+  }
 
-    renderCarrito();
+  renderCarrito();
 }
 
 function eliminarElementoCarrito(titulo) {
-    titulo = decodeURIComponent(titulo);
+  titulo = decodeURIComponent(titulo);
 
-    let carrito = cargarCarrito();
-    const index = carrito.findIndex(p => p.titulo === titulo);
-    if (index !== -1) {
-        carrito.splice(index, 1);
-        guardarCarrito(carrito);
-    }
+  let carrito = cargarCarrito();
+  const index = carrito.findIndex(p => p.titulo === titulo);
+  if (index !== -1) {
+    carrito.splice(index, 1);
+    guardarCarrito(carrito);
+  }
 
-    const toastElement = document.getElementById('toastCarrito');
-    if (toastElement) {
-        const toast = new bootstrap.Toast(toastElement);
-        toast.show();
-    }
+  const toastElement = document.getElementById('toastCarrito');
+  if (toastElement) {
+    const toast = new bootstrap.Toast(toastElement);
+    toast.show();
+  }
 
-    renderCarrito();
+  renderCarrito();
 }
+
+function cargarDireccion() {
+  const datosDireccion = JSON.parse(localStorage.getItem('direccion'));
+  if (!datosDireccion) return;
+
+  const direccionResumen = document.getElementById("direccion");
+  if (direccionResumen) {
+    direccionResumen.textContent = `Entregar en: ${datosDireccion.direccion}, Casa ${datosDireccion.casa} (${datosDireccion.referencia})`;
+    direccionResumen.classList.add("subtitulo");
+  }
+}
+
 
 function renderCarrito() {
   const carritoContainer = document.getElementById('carrito');
   const tituloProducto = document.getElementById('tituloProducto');
-  const tituloPedido     = document.getElementById('tituloPedido');
-  const resumenCards     = document.getElementById('resumenCards');
-  const resumenTotales   = document.getElementById('resumenTotales');
+  const tituloPedido = document.getElementById('tituloPedido');
+  const resumenCards = document.getElementById('resumenCards');
+  const resumenTotales = document.getElementById('resumenTotales');
   if (!carritoContainer || !tituloPedido || !resumenCards || !resumenTotales) return;
 
   carritoContainer.innerHTML = '';
-  tituloProducto.innerHTML    = '<h6 class="titulo-perfume" >PERFUMES EN TU CARRITO</h6>';
-  tituloPedido.innerHTML    = '<h6 class="titulo-perfume" >RESUMEN DE ORDEN</h6>';
-  resumenCards.innerHTML    = '';
-  resumenTotales.innerHTML  = '';
+  tituloProducto.innerHTML = '<h6 class="titulo-perfume" >PERFUMES EN TU CARRITO</h6>';
+  tituloPedido.innerHTML = '<h6 class="titulo-perfume" >RESUMEN DE ORDEN</h6>';
+  resumenCards.innerHTML = '';
+  resumenTotales.innerHTML = '';
 
   const carrito = cargarCarrito();
   const agrupado = {};
@@ -80,7 +92,7 @@ function renderCarrito() {
     // Limpio el string para quedarme solo con números y punto decimal
     const raw = String(el.precio).replace(/[^0-9.-]+/g, '');
     const unitPrice = parseFloat(raw) || 0;
-    const subtotal  = unitPrice * el.cantidad;
+    const subtotal = unitPrice * el.cantidad;
 
     totalItems += el.cantidad;
     totalPrice += subtotal;
@@ -88,7 +100,7 @@ function renderCarrito() {
     // 1) Productos con precio y subtotal
     carritoContainer.innerHTML += `
       <div class="col-12">
-        <div class="card color mb-3 bg-dark text-white w-100">
+        <div class="card color mb-3 text-white w-100">
           <div class="row g-2 h-100">
             <div class="col-4">
               <img src="${el.img}" class="img-fluid rounded-start" alt="${el.titulo}">
@@ -118,7 +130,7 @@ function renderCarrito() {
 
     // 2) Resumen interno con unidades, unitario y subtotal
     resumenCards.innerHTML += `
-      <div class="card mb-3 bg-light text-dark">
+      <div class="resumenColorCards card mb-3 bg-light text-dark">
         <div class="card-body p-2">
           <h6 class="titulo-perfume card-title mb-1">${el.titulo}</h6>
           <span class="subtitulo2 badge bg-secondary">Cant: ${el.cantidad}</span>
@@ -131,24 +143,27 @@ function renderCarrito() {
 
   // 3) Totales fijos abajo
   resumenTotales.innerHTML = `
-    <p class="titulo-perfume fs-5 fw-bold text-dark">Total de productos: ${totalItems}</p>
-    <p class="titulo-perfume fs-5 fw-bold text-dark">Total a pagar: $${totalPrice.toFixed(2)}</p>
-    <button class="subtitulo2 btn btn-success me-2">Finalizar compra</button>
-    <a href="./galeriaC.html" class="subtitulo2 btn btn-secondary">Regresar</a>
+    <p class="subtitulo fs-5 fw-bold text-white ">Total de productos: ${totalItems}</p>
+    <p class="subtitulo fs-5 fw-bold text-white ">Total a pagar: $${totalPrice.toFixed(2)}</p>
+    <p id="direccion" class="mt-3 text-white  fw-semibold"></p>
+    <div class="botones-carrito d-flex gap-2 mt-3">
+    <button class="subtitulo2 btn btn-success w-100">Finalizar compra</button>
+    <button class="subtitulo2 btn btn-secondary w-100" onclick="window.location.href='./galeriaC.html'">Regresar</button>
+  </div>
+</div>
+
+  </div>
   `;
+  cargarDireccion();
 }
 
-
-
 document.addEventListener("DOMContentLoaded", () => {
-  
   renderCarrito();
 });
 
 
 window.addEventListener("storage", (event) => {
-    if (event.key === CARRITO_KEY) {
-        renderCarrito();
-        
-    }
+  if (event.key === CARRITO_KEY) {
+    renderCarrito();
+  }
 });
