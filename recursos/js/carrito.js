@@ -1,5 +1,17 @@
 const CARRITO_KEY = 'carrito-perfumes';
 
+// Funciones para obtener y guardar ventas en localStorage
+function obtenerVentas() {
+  const ventasGuardadas = localStorage.getItem('ventas');
+  return ventasGuardadas ? JSON.parse(ventasGuardadas) : [];
+}
+
+function guardarVenta(venta) {
+  let ventas = obtenerVentas();
+  ventas.push(venta);
+  localStorage.setItem('ventas', JSON.stringify(ventas));
+}
+
 function cargarCarrito() {
   try {
     return JSON.parse(localStorage.getItem(CARRITO_KEY)) ?? [];
@@ -313,22 +325,48 @@ function cerrarModalTarjeta() {// cerrar modal de tarjeta
     modalTarjeta.hide();
   }
 }
-function mostrarModalGracias(metodo) {
-  // mostrar modal de gracias con datos
-  document.getElementById("pedidoId").textContent = "#" + Math.floor(Math.random() * 1000000);
-  document.getElementById("pedidoFecha").textContent = new Date().toLocaleDateString();
-  document.getElementById("pedidoTotal").textContent = `$${cargarTotal().toFixed(2)}`;
-  document.getElementById("pedidoMetodo").textContent =
-    window.ultimoPago
-      ? `${window.ultimoPago.marca.toUpperCase()} •••• ${window.ultimoPago.ultimos4}`
-      : "Tarjeta de crédito";
-  document.getElementById("pedidoDireccion").textContent = document.getElementById("direccion").textContent.replace('Entregar en: ', '');
+function mostrarModalGracias(metodo, total, carrito) {
 
-  const modalGraciasEl = document.getElementById('modalGracias');
-  if (modalGraciasEl) {
-    const modalGracias = bootstrap.Modal.getOrCreateInstance(modalGraciasEl);
-    modalGracias.show();
+  if (!total || !carrito) {
+    total = cargarTotal();
+    carrito = cargarCarrito();
   }
+  // Obtener el nombre del usuario desde la sesión
+  const session = getSession();
+  const clienteNombre = session ? session.name : 'Anónimo';
+  // mostrar modal de gracias con datos
+      document.getElementById("pedidoId").textContent = "#" + Math.floor(Math.random() * 1000000);
+      document.getElementById("pedidoFecha").textContent = new Date().toLocaleDateString();
+      document.getElementById("pedidoTotal").textContent = `$${cargarTotal().toFixed(2)}`;
+      document.getElementById("pedidoMetodo").textContent =
+        window.ultimoPago
+          ? `${window.ultimoPago.marca.toUpperCase()} •••• ${window.ultimoPago.ultimos4}`
+          : "Tarjeta de crédito";
+      document.getElementById("pedidoDireccion").textContent = document.getElementById("direccion").textContent.replace('Entregar en: ', '');
+
+      const modalGraciasEl = document.getElementById('modalGracias');
+      if (modalGraciasEl) {
+        const modalGracias = bootstrap.Modal.getOrCreateInstance(modalGraciasEl);
+        modalGracias.show();
+      }
+
+
+      // Registrar la venta
+  //const fechaActual = new Date().toISOString().split('T')[0];
+  const fechaActual = new Date(2025, 6, 15).toISOString().split('T')[0]; // Fecha fija para pruebas
+  const nuevaVenta = {
+    fecha: fechaActual,
+    cliente: clienteNombre,
+    total: total,
+    productos: carrito.map(item => ({
+      nombre: item.titulo || item.name || 'Producto sin nombre',
+      precio: parseFloat(String(item.precio || '0').replace(/[^0-9.-]+/g, '')) || 0, // Convertir a string y manejar
+      cantidad: item.cantidad || 1 // Asumir 1 si no hay cantidad (por compatibilidad con versiones antiguas)
+    })) 
+  };
+  guardarVenta(nuevaVenta);
+
+
 }
 function cargarTotal() {
   const carrito = cargarCarrito();
