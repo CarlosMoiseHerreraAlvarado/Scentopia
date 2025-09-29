@@ -279,7 +279,7 @@ document.addEventListener("DOMContentLoaded", () => {
       mostrarModalGracias("Tarjeta de crédito");
 
     });
-  
+
   }
 
   // PayPal
@@ -299,36 +299,36 @@ document.addEventListener("DOMContentLoaded", () => {
         ultimos4: ""
       };
 
-    cerrarModalTarjeta();
-    mostrarModalGracias("PayPal");
+      cerrarModalTarjeta();
+      mostrarModalGracias("PayPal");
     });
   }
 
 });
 
 function cerrarModalTarjeta() {// cerrar modal de tarjeta
-      const modalTarjetaEl = document.getElementById('modalTarjeta');
-      if (modalTarjetaEl) {
-        const modalTarjeta = bootstrap.Modal.getInstance(modalTarjetaEl) || bootstrap.Modal.getOrCreateInstance(modalTarjetaEl);
-        modalTarjeta.hide();
-      }
+  const modalTarjetaEl = document.getElementById('modalTarjeta');
+  if (modalTarjetaEl) {
+    const modalTarjeta = bootstrap.Modal.getInstance(modalTarjetaEl) || bootstrap.Modal.getOrCreateInstance(modalTarjetaEl);
+    modalTarjeta.hide();
+  }
 }
 function mostrarModalGracias(metodo) {
   // mostrar modal de gracias con datos
-      document.getElementById("pedidoId").textContent = "#" + Math.floor(Math.random() * 1000000);
-      document.getElementById("pedidoFecha").textContent = new Date().toLocaleDateString();
-      document.getElementById("pedidoTotal").textContent = `$${cargarTotal().toFixed(2)}`;
-      document.getElementById("pedidoMetodo").textContent =
-        window.ultimoPago
-          ? `${window.ultimoPago.marca.toUpperCase()} •••• ${window.ultimoPago.ultimos4}`
-          : "Tarjeta de crédito";
-      document.getElementById("pedidoDireccion").textContent = document.getElementById("direccion").textContent.replace('Entregar en: ', '');
+  document.getElementById("pedidoId").textContent = "#" + Math.floor(Math.random() * 1000000);
+  document.getElementById("pedidoFecha").textContent = new Date().toLocaleDateString();
+  document.getElementById("pedidoTotal").textContent = `$${cargarTotal().toFixed(2)}`;
+  document.getElementById("pedidoMetodo").textContent =
+    window.ultimoPago
+      ? `${window.ultimoPago.marca.toUpperCase()} •••• ${window.ultimoPago.ultimos4}`
+      : "Tarjeta de crédito";
+  document.getElementById("pedidoDireccion").textContent = document.getElementById("direccion").textContent.replace('Entregar en: ', '');
 
-      const modalGraciasEl = document.getElementById('modalGracias');
-      if (modalGraciasEl) {
-        const modalGracias = bootstrap.Modal.getOrCreateInstance(modalGraciasEl);
-        modalGracias.show();
-      }
+  const modalGraciasEl = document.getElementById('modalGracias');
+  if (modalGraciasEl) {
+    const modalGracias = bootstrap.Modal.getOrCreateInstance(modalGraciasEl);
+    modalGracias.show();
+  }
 }
 function cargarTotal() {
   const carrito = cargarCarrito();
