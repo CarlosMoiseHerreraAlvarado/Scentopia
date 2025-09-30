@@ -89,5 +89,10 @@
       .catch(error => console.error('Error cargando footer:', error));
   </script>
   <script src="./recursos/js/ventas.js"></script>
+  <script src="./recursos/js/root.js"></script>
+  <script>
+    // Ejecuta ANTES de renderizar el body para evitar "flash" de contenido
+    requireRole(["admin"]);
+  </script>
 </body>
 </html>

@@ -393,7 +393,7 @@ function mostrarModalGracias(metodo, total, carrito) {
   };
   guardarVenta(nuevaVenta);
 
-  // ===== Factura en ventana + descarga PDF (definido en factura.js) =====
+
   try {
     if (typeof fc_generarFacturaDesdeCarrito === 'function' &&
         typeof fc_renderFacturaHTML === 'function') {

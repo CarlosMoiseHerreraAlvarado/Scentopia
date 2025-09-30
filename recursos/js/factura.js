@@ -143,31 +143,7 @@ function fc_renderFacturaHTML(factura) {
 }
 
 // --- Abre vista previa en nueva ventana ---
-function fc_abrirFacturaEnVentana(facturaHTML, titulo = 'Factura') {
-  const w = window.open('', 'FACTURA', 'height=700,width=900,top=60,left=120');
-  w.document.write(`
-    <html>
-      <head>
-        <title>${titulo}</title>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-        <style>
-          body{padding:24px}
-          .table th,.table td{padding:.5rem .6rem}
-          @page{margin:12mm}
-        </style>
-      </head>
-      <body>${facturaHTML}
-        <div class="mt-3 d-flex gap-2">
-          <button onclick="window.print()" class="btn btn-primary btn-sm">Imprimir / Guardar PDF</button>
-          <button onclick="window.close()" class="btn btn-outline-secondary btn-sm">Cerrar</button>
-        </div>
-      </body>
-    </html>
-  `);
-  w.document.close();
-  w.focus();
-  return w;
-}
+
 
 // --- Descarga directa como PDF con html2pdf ---
 async function fc_descargarFacturaPDF(facturaHTML, filename = 'Factura.pdf') {
