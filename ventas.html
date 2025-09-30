@@ -71,13 +71,18 @@
   </div>
 
   <div id="footer-placeholder"></div>
+  <script src="./recursos/js/Login.js"></script>
+<script>
+  fetch("./recursos/navbar.html")
+    .then(r => r.text())
+    .then(html => {
+      document.getElementById("navbar-placeholder").innerHTML = html;
+      renderUserArea(); // <-- importante
+    });
+</script>
 
   <script>
-    // Cargar navbar y footer
-    fetch("./recursos/navbar.html")
-      .then(response => response.text())
-      .then(data => document.getElementById("navbar-placeholder").innerHTML = data)
-      .catch(error => console.error('Error cargando navbar:', error));
+    
     fetch("./recursos/footer.html")
       .then(response => response.text())
       .then(data => document.getElementById("footer-placeholder").innerHTML = data)

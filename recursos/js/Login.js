@@ -160,17 +160,30 @@ document.addEventListener('DOMContentLoaded', function () {
 function renderUserArea() {
   const userArea = document.getElementById('userArea');
   const galeriaLink = document.getElementById('galeriaLink');
+  const ventasLink = document.getElementById('ventasLink'); // <-- nuevo
   if (!userArea) return;
 
   const s = getSession();
+
+  // Control de visibilidad de Galería
   if (galeriaLink) {
     if (s && s.role === 'admin') {
-      galeriaLink.style.display = 'block'; // visible solo admin
+      galeriaLink.style.display = 'block';
     } else {
-      galeriaLink.style.display = 'none'; // oculto para clientes/público
+      galeriaLink.style.display = 'none';
     }
   }
 
+  // Control de visibilidad de Ventas
+  if (ventasLink) {
+    if (s && s.role === 'admin') {
+      ventasLink.style.display = 'block';
+    } else {
+      ventasLink.style.display = 'none';
+    }
+  }
+
+  // Render del área de usuario
   if (s) {
     userArea.innerHTML = `
       <li class="nav-item dropdown">
@@ -200,7 +213,7 @@ function renderUserArea() {
   }
 }
 
-/* Render de respaldo por si el navbar se inserta antes/después */
+/* Render de respaldo */
 document.addEventListener('DOMContentLoaded', renderUserArea);
 
 /* ========== PROTEGER PÁGINAS (opcional) ========== */
@@ -211,6 +224,7 @@ function requireAuth(redirectTo) {
   }
   return true;
 }
+
 function requireAdmin(redirectTo) {
   const s = getSession();
   if (!s || s.role !== 'admin') {

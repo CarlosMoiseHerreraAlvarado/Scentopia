@@ -1,17 +1,21 @@
+// recursos/js/carrito.js
+// (Factura separada en recursos/js/factura.js)
+
 const CARRITO_KEY = 'carrito-perfumes';
 
-// Funciones para obtener y guardar ventas en localStorage
+// ===================== Ventas (LocalStorage) =====================
 function obtenerVentas() {
   const ventasGuardadas = localStorage.getItem('ventas');
   return ventasGuardadas ? JSON.parse(ventasGuardadas) : [];
 }
 
 function guardarVenta(venta) {
-  let ventas = obtenerVentas();
+  const ventas = obtenerVentas();
   ventas.push(venta);
   localStorage.setItem('ventas', JSON.stringify(ventas));
 }
 
+// ===================== Carrito (LocalStorage) =====================
 function cargarCarrito() {
   try {
     return JSON.parse(localStorage.getItem(CARRITO_KEY)) ?? [];
@@ -24,6 +28,7 @@ function guardarCarrito(carrito) {
   localStorage.setItem(CARRITO_KEY, JSON.stringify(carrito));
 }
 
+// ===================== Acciones de carrito =====================
 function agregarAlCarrito(titulo) {
   titulo = decodeURIComponent(titulo);
 
@@ -37,10 +42,7 @@ function agregarAlCarrito(titulo) {
   }
 
   const toastElement = document.getElementById('miToast');
-  if (toastElement) {
-    const toast = new bootstrap.Toast(toastElement);
-    toast.show();
-  }
+  if (toastElement) new bootstrap.Toast(toastElement).show();
 
   renderCarrito();
 }
@@ -48,7 +50,7 @@ function agregarAlCarrito(titulo) {
 function eliminarElementoCarrito(titulo) {
   titulo = decodeURIComponent(titulo);
 
-  let carrito = cargarCarrito();
+  const carrito = cargarCarrito();
   const index = carrito.findIndex(p => p.titulo === titulo);
   if (index !== -1) {
     carrito.splice(index, 1);
@@ -56,38 +58,37 @@ function eliminarElementoCarrito(titulo) {
   }
 
   const toastElement = document.getElementById('toastCarrito');
-  if (toastElement) {
-    const toast = new bootstrap.Toast(toastElement);
-    toast.show();
-  }
+  if (toastElement) new bootstrap.Toast(toastElement).show();
 
   renderCarrito();
 }
 
+// ===================== Dirección en resumen =====================
 function cargarDireccion() {
   const datosDireccion = JSON.parse(localStorage.getItem('direccion'));
   if (!datosDireccion) return;
 
   const direccionResumen = document.getElementById("direccion");
   if (direccionResumen) {
-    direccionResumen.textContent = `Entregar en: ${datosDireccion.direccion}, Casa ${datosDireccion.casa} (${datosDireccion.referencia})`;
+    direccionResumen.textContent =
+      `Entregar en: ${datosDireccion.direccion}, Casa ${datosDireccion.casa} (${datosDireccion.referencia})`;
     direccionResumen.classList.add("subtitulo");
   }
 }
 
-
+// ===================== Render principal =====================
 function renderCarrito() {
   const carritoContainer = document.getElementById('carrito');
-  const tituloProducto = document.getElementById('tituloProducto');
-  const tituloPedido = document.getElementById('tituloPedido');
-  const resumenCards = document.getElementById('resumenCards');
-  const resumenTotales = document.getElementById('resumenTotales');
+  const tituloProducto   = document.getElementById('tituloProducto');
+  const tituloPedido     = document.getElementById('tituloPedido');
+  const resumenCards     = document.getElementById('resumenCards');
+  const resumenTotales   = document.getElementById('resumenTotales');
   if (!carritoContainer || !tituloPedido || !resumenCards || !resumenTotales) return;
 
   carritoContainer.innerHTML = '';
-  tituloProducto.innerHTML = '<h6 class="titulo-perfume" >PERFUMES EN TU CARRITO</h6>';
-  tituloPedido.innerHTML = '<h6 class="titulo-perfume" >RESUMEN DE ORDEN</h6>';
-  resumenCards.innerHTML = '';
+  tituloProducto.innerHTML = '<h6 class="titulo-perfume">PERFUMES EN TU CARRITO</h6>';
+  tituloPedido.innerHTML   = '<h6 class="titulo-perfume">RESUMEN DE ORDEN</h6>';
+  resumenCards.innerHTML   = '';
   resumenTotales.innerHTML = '';
 
   const carrito = cargarCarrito();
@@ -101,15 +102,14 @@ function renderCarrito() {
   let totalPrice = 0;
 
   Object.values(agrupado).forEach(el => {
-    // Limpio el string para quedarme solo con números y punto decimal
-    const raw = String(el.precio).replace(/[^0-9.-]+/g, '');
+    const raw = String(el.precio).replace(/[^0-9.-]+/g, ''); // limpiar símbolo
     const unitPrice = parseFloat(raw) || 0;
     const subtotal = unitPrice * el.cantidad;
 
     totalItems += el.cantidad;
     totalPrice += subtotal;
 
-    // 1) Productos con precio y subtotal
+    // Tarjeta de producto
     carritoContainer.innerHTML += `
       <div class="col-12">
         <div class="card color mb-3 text-white w-100">
@@ -118,7 +118,7 @@ function renderCarrito() {
               <img src="${el.img}" class="img-fluid rounded-start" alt="${el.titulo}">
             </div>
             <div class="col-8 d-flex flex-column h-100">
-              <div class=" card-body p-2 d-flex flex-column h-100">
+              <div class="card-body p-2 d-flex flex-column h-100">
                 <h5 class="titulo-perfume card-title mb-1">${el.titulo}</h5>
                 <p class="subtitulo2 card-text mb-1">${el.descripcion}</p>
                 <p class="subtitulo2 mb-1">Precio unitario: $${unitPrice.toFixed(2)}</p>
@@ -140,7 +140,7 @@ function renderCarrito() {
       </div>
     `;
 
-    // 2) Resumen interno con unidades, unitario y subtotal
+    // Resumen por producto
     resumenCards.innerHTML += `
       <div class="resumenColorCards card mb-3 bg-light text-dark">
         <div class="card-body p-2">
@@ -153,37 +153,29 @@ function renderCarrito() {
     `;
   });
 
-  // 3) Totales fijos abajo
+  // Totales + botones
   resumenTotales.innerHTML = `
-    <p class="subtitulo fs-5 fw-bold text-white ">Total de productos: ${totalItems}</p>
-    <p class="subtitulo fs-5 fw-bold text-white ">Total a pagar: $${totalPrice.toFixed(2)}</p>
-    <p id="direccion" class="mt-3 text-white  fw-semibold"></p>
+    <p class="subtitulo fs-5 fw-bold text-white">Total de productos: ${totalItems}</p>
+    <p class="subtitulo fs-5 fw-bold text-white">Total a pagar: $${totalPrice.toFixed(2)}</p>
+    <p id="direccion" class="mt-3 text-white fw-semibold"></p>
     <div class="botones-carrito d-flex gap-2 mt-3">
-    <button class="subtitulo2 btn btn-success w-100 me-2"
-    data-bs-toggle="modal"
-    data-bs-target="#modalTarjeta"
-    ${totalItems === 0 ? 'disabled' : ''}>
-    Finalizar compra </button>
-    <button class="subtitulo2 btn btn-secondary w-100" onclick="window.location.href='./galeriaC.html'">Regresar</button>
-  </div>
-  </div>
-
-  </div>
+      <button id="btnFinalizar" class="subtitulo2 btn btn-success w-100 me-2" ${totalItems === 0 ? 'disabled' : ''}>
+        Finalizar compra
+      </button>
+      <button class="subtitulo2 btn btn-secondary w-100" onclick="window.location.href='./galeriaC.html'">Regresar</button>
+    </div>
   `;
+
   cargarDireccion();
 
   const btnPagar = document.getElementById("btnPagar");
-  if (btnPagar) {
-    btnPagar.textContent = `Pagar $${totalPrice.toFixed(2)}`;
-  }
+  if (btnPagar) btnPagar.textContent = `Pagar $${totalPrice.toFixed(2)}`;
 
   const btnPagarPaypal = document.getElementById("btnPagarPaypal");
-  if (btnPagarPaypal) {
-    btnPagarPaypal.textContent = `Pagar $${totalPrice.toFixed(2)}`;
-  }
-
+  if (btnPagarPaypal) btnPagarPaypal.textContent = `Pagar $${totalPrice.toFixed(2)}`;
 }
 
+// ===================== Validaciones de tarjeta =====================
 function luhnCheck(cardNumber) {
   const digits = cardNumber.replace(/\D/g, '');
   if (!/^\d+$/.test(digits)) return false;
@@ -212,7 +204,6 @@ function getCardType(cardNumber) {
     dinersclub: /^3(?:0[0-5]|[68]\d)\d{11}$/,
     jcb: /^(?:2131|1800|35\d{3})\d{11}$/
   };
-
   for (const [brand, rx] of Object.entries(patterns)) {
     if (rx.test(num)) return brand;
   }
@@ -226,9 +217,7 @@ function validateExpiry(expiry) {
   let year = parseInt(m[2], 10);
 
   if (month < 1 || month > 12) return false;
-  if (m[2].length === 2) {
-    year += 2000;
-  }
+  if (m[2].length === 2) year += 2000;
 
   const now = new Date();
   const expDate = new Date(year, month, 0, 23, 59, 59, 999);
@@ -237,27 +226,28 @@ function validateExpiry(expiry) {
 
 function validateCVV(cvv, cardType = 'unknown') {
   const digits = cvv.replace(/\D/g, '');
-  if (cardType === 'amex') return /^\d{4}$/.test(digits);
-  return /^\d{3}$/.test(digits);
+  return cardType === 'amex' ? /^\d{4}$/.test(digits) : /^\d{3}$/.test(digits);
 }
 
 function validateCard({ number, expiry, cvv }) {
   const numClean = (number || '').replace(/\D/g, '');
+  const cardType = getCardType(numClean);
   const result = {
     numberIsValidFormat: /^\d{12,19}$/.test(numClean),
     luhnValid: luhnCheck(numClean),
-    cardType: getCardType(numClean),
+    cardType,
     expiryValid: !!expiry && validateExpiry(expiry),
-    cvvValid: !!cvv && validateCVV(cvv, getCardType(numClean)),
+    cvvValid: !!cvv && validateCVV(cvv, cardType),
   };
   result.isValid = result.numberIsValidFormat && result.luhnValid && result.expiryValid && result.cvvValid;
   return result;
 }
 
+// ===================== Listeners globales =====================
 document.addEventListener("DOMContentLoaded", () => {
   renderCarrito();
 
-  // Tarjeta
+  // Pago con tarjeta
   const formTarjeta = document.getElementById('formTarjeta');
   if (formTarjeta) {
     formTarjeta.addEventListener('submit', event => {
@@ -271,30 +261,23 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      //Validar tarjeta
       const number = document.getElementById('tarjetaNumero').value;
       const expiry = document.getElementById('month').value + '/' + document.getElementById('year').value;
-      const cvv = document.getElementById('tarjetaCVV').value;
-      const result = validateCard({ number, expiry, cvv });
+      const cvv    = document.getElementById('tarjetaCVV').value;
 
+      const result = validateCard({ number, expiry, cvv });
       if (!result.isValid) {
         if (alerta) alerta.style.display = 'block';
         return;
       }
 
-      window.ultimoPago = {
-        marca: result.cardType,
-        ultimos4: number.slice(-4)
-      };
-
+      window.ultimoPago = { marca: result.cardType, ultimos4: number.slice(-4) };
       cerrarModalTarjeta();
       mostrarModalGracias("Tarjeta de crédito");
-
     });
-
   }
 
-  // PayPal
+  // Pago con PayPal
   const formPaypal = document.getElementById('formPaypal');
   if (formPaypal) {
     formPaypal.addEventListener('submit', event => {
@@ -306,68 +289,131 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      window.ultimoPago = {
-        marca: "PayPal",
-        ultimos4: ""
-      };
-
+      window.ultimoPago = { marca: "PayPal", ultimos4: "" };
       cerrarModalTarjeta();
       mostrarModalGracias("PayPal");
     });
   }
-
 });
 
-function cerrarModalTarjeta() {// cerrar modal de tarjeta
-  const modalTarjetaEl = document.getElementById('modalTarjeta');
-  if (modalTarjetaEl) {
-    const modalTarjeta = bootstrap.Modal.getInstance(modalTarjetaEl) || bootstrap.Modal.getOrCreateInstance(modalTarjetaEl);
-    modalTarjeta.hide();
-  }
-}
-function mostrarModalGracias(metodo, total, carrito) {
+// Botón "Finalizar compra" (delegación para re-render)
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("#btnFinalizar");
+  if (!btn) return;
 
+  e.preventDefault();
+
+  const s = getSession();
+  if (!s) {
+    // Toast "login requerido"
+    const toastEl = document.getElementById("toastLoginRequerido");
+    if (toastEl) {
+      new bootstrap.Toast(toastEl).show();
+      const btnIrLogin = document.getElementById("btnIrLogin");
+      if (btnIrLogin) {
+        btnIrLogin.onclick = () => {
+          location.href = `login.html?next=${encodeURIComponent("carrito.html")}`;
+        };
+      }
+    }
+    return;
+  }
+
+  const tieneDireccion = !!localStorage.getItem('direccion');
+  if (!tieneDireccion) {
+    location.href = "domicilio.html";
+    return;
+  }
+
+  // Mostrar modal de pago
+  const modalTarjetaEl = document.getElementById('modalTarjeta');
+  if (modalTarjetaEl) bootstrap.Modal.getOrCreateInstance(modalTarjetaEl).show();
+});
+
+// ===================== Modales helpers =====================
+function cerrarModalTarjeta() {
+  const el = document.getElementById('modalTarjeta');
+  if (el) (bootstrap.Modal.getInstance(el) || bootstrap.Modal.getOrCreateInstance(el)).hide();
+}
+
+function cerrarModalGracias() {
+  const el = document.getElementById('modalGracias');
+  if (el) (bootstrap.Modal.getInstance(el) || bootstrap.Modal.getOrCreateInstance(el)).hide();
+}
+
+// ===================== Flujo de "Gracias" + Factura + Redirección =====================
+function mostrarModalGracias(metodo, total, carrito) {
   if (!total || !carrito) {
     total = cargarTotal();
     carrito = cargarCarrito();
   }
-  // Obtener el nombre del usuario desde la sesión
+
   const session = getSession();
   const clienteNombre = session ? session.name : 'Anónimo';
-  // mostrar modal de gracias con datos
-      document.getElementById("pedidoId").textContent = "#" + Math.floor(Math.random() * 1000000);
-      document.getElementById("pedidoFecha").textContent = new Date().toLocaleDateString();
-      document.getElementById("pedidoTotal").textContent = `$${cargarTotal().toFixed(2)}`;
-      document.getElementById("pedidoMetodo").textContent =
-        window.ultimoPago
-          ? `${window.ultimoPago.marca.toUpperCase()} •••• ${window.ultimoPago.ultimos4}`
-          : "Tarjeta de crédito";
-      document.getElementById("pedidoDireccion").textContent = document.getElementById("direccion").textContent.replace('Entregar en: ', '');
 
-      const modalGraciasEl = document.getElementById('modalGracias');
-      if (modalGraciasEl) {
-        const modalGracias = bootstrap.Modal.getOrCreateInstance(modalGraciasEl);
-        modalGracias.show();
-      }
+  // Datos en modal
+  document.getElementById("pedidoId").textContent = "#" + Math.floor(Math.random() * 1000000);
+  document.getElementById("pedidoFecha").textContent = new Date().toLocaleDateString();
+  document.getElementById("pedidoTotal").textContent = `$${cargarTotal().toFixed(2)}`;
+  document.getElementById("pedidoMetodo").textContent =
+    window.ultimoPago
+      ? `${window.ultimoPago.marca.toUpperCase()} ${window.ultimoPago.ultimos4 ? '•••• ' + window.ultimoPago.ultimos4 : ''}`
+      : "Tarjeta de crédito";
 
+  const dirEl = document.getElementById("direccion");
+  document.getElementById("pedidoDireccion").textContent = dirEl
+    ? dirEl.textContent.replace('Entregar en: ', '')
+    : 'Sin dirección';
 
-      // Registrar la venta
-  //const fechaActual = new Date().toISOString().split('T')[0];
-  const fechaActual = new Date(2025, 6, 15).toISOString().split('T')[0]; // Fecha fija para pruebas
+  // Mostrar modal "Gracias"
+  const modalGraciasEl = document.getElementById('modalGracias');
+  if (modalGraciasEl) {
+    const modalGracias = bootstrap.Modal.getOrCreateInstance(modalGraciasEl);
+    modalGracias.show();
+
+    // Al cerrarse el modal: limpiar carrito y redirigir SIEMPRE
+    modalGraciasEl.addEventListener('hidden.bs.modal', () => {
+      try { guardarCarrito([]); } catch {}
+      renderCarrito();
+      window.location.href = './galeriaC.html';
+    }, { once: true });
+  }
+
+  // Guardar venta (fecha actual)
+  const fechaActual = new Date().toISOString().split('T')[0];
   const nuevaVenta = {
     fecha: fechaActual,
     cliente: clienteNombre,
     total: total,
     productos: carrito.map(item => ({
       nombre: item.titulo || item.name || 'Producto sin nombre',
-      precio: parseFloat(String(item.precio || '0').replace(/[^0-9.-]+/g, '')) || 0, // Convertir a string y manejar
-      cantidad: item.cantidad || 1 // Asumir 1 si no hay cantidad (por compatibilidad con versiones antiguas)
-    })) 
+      precio: parseFloat(String(item.precio || '0').replace(/[^0-9.-]+/g, '')) || 0,
+      cantidad: item.cantidad || 1
+    }))
   };
   guardarVenta(nuevaVenta);
 
-
+  // ===== Factura en ventana + descarga PDF (definido en factura.js) =====
+  try {
+    if (typeof fc_generarFacturaDesdeCarrito === 'function' &&
+        typeof fc_renderFacturaHTML === 'function') {
+      const factura = fc_generarFacturaDesdeCarrito(cargarCarrito, getSession);
+      if (factura) {
+        const htmlFactura = fc_renderFacturaHTML(factura);
+        if (typeof fc_abrirFacturaEnVentana === 'function') {
+          fc_abrirFacturaEnVentana(htmlFactura, `Factura ${factura.numero}`);
+        }
+        if (typeof fc_descargarFacturaPDF === 'function') {
+          fc_descargarFacturaPDF(htmlFactura, `Factura_${factura.numero}.pdf`);
+        }
+      }
+    }
+  } catch (e) {
+    console.error('No se pudo generar/descargar la factura:', e);
+  }
 }
+
+// ===================== Totales & Sync multi-pestaña =====================
 function cargarTotal() {
   const carrito = cargarCarrito();
   return carrito.reduce((acc, el) => {
@@ -376,24 +422,6 @@ function cargarTotal() {
   }, 0);
 }
 
-function cerrarModalGracias() {
-  const modalGracias = document.getElementById('modalGracias');
-  if (modalGracias) {
-    const modal = bootstrap.Modal.getInstance(modalGracias);
-    if (modal) modal.hide();
-  }
-}
-
-function cerrarModalTarjeta() {
-  const modalTarjeta = document.getElementById('modalTarjeta');
-  if (modalTarjeta) {
-    const modal = bootstrap.Modal.getInstance(modalTarjeta);
-    if (modal) modal.hide();
-  }
-}
-
 window.addEventListener("storage", (event) => {
-  if (event.key === CARRITO_KEY) {
-    renderCarrito();
-  }
+  if (event.key === CARRITO_KEY) renderCarrito();
 });
